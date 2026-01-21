@@ -1,0 +1,27 @@
+﻿@using NewEventApp.ViewModels
+@model LoginVM
+
+
+<div class="content mt-5" style="padding:20px; margin:110px">
+    <h4>Welcome Back!</h4>
+    <form method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="UserNameOrEmail">UserName Or Email</label>
+            <input asp-for="UserNameOrEmail" class="form-control" placeholder="UserName or Email">
+            <span asp-validation-for="UserNameOrEmail"></span>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" class="form-control" placeholder="Password">
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div class="form-group form-check">
+            <input asp-for="IsPersisted" class="form-check-input" >
+            <label class="form-check-label" asp-for="IsPersisted">Remember me</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+
+    </form>
+</div>

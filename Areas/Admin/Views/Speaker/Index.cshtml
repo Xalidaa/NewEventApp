@@ -1,0 +1,55 @@
+﻿@using NewEventApp.Models
+@model List<Speaker>
+@{
+    int count = 0;
+}
+
+
+<div class="container-fluid">
+
+
+
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Speakers</h6>
+        </div>
+        <div class="card-body">
+            <a asp-controller="Speaker" asp-action="Create" style="margin-bottom:1%" class="btn btn-success">Add Speaker</a>
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Image</th>
+                            <th>FullName</th>
+                            <th>Actions</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach(Speaker speaker in Model){
+                            count++;
+                            <tr>
+                                <td>@count</td>
+                                <td> 
+                                    <img style="width:100%; max-width:50px; height:auto" src="~/assets/images/@speaker.Image" alt="" />
+                                </td>
+                                <td>@speaker.FullName</td>
+                                <td>
+                                    <a asp-controller="Speaker" asp-action="Update" asp-route-id="@speaker.Id" class="btn btn-warning">Update</a>
+                                    <a asp-controller="Speaker" asp-action="Delete" asp-route-id="@speaker.Id" class="btn btn-danger">Delete</a>
+                                </td>
+
+                            </tr>
+                       }
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
